@@ -77,6 +77,7 @@ The advisor is an experimental Claude Code feature and is not available through 
 - It asks before installing dependencies and does not run commands that deploy, migrate or publish.
 - It reviews security from the code: routes anyone can call, data one user can read from another, prices taken from the browser, open database rules, leaked keys. It does not attack anything that runs, and it does not replace a professional review.
 - It does not open `.env` files. If it finds a key in your code, it moves it to an environment variable without printing it. Rotating the key is up to you, because it stays in the git history.
+- A small Node script, `scripts/scan.mjs`, does the counting and searching first: which files to read, secrets (by file and line, never the value), commands that deploy or migrate, `.gitignore` gaps and places worth a security look. It reads only and has no dependencies. Before showing the report, the skill runs it again on the draft to catch a `file:line` that does not exist or a secret value that slipped in.
 - Reading a whole repository uses tokens. On a large one it splits the reading among cheaper models and says what it did not read.
 - Comments that explain a rule, a unit or a workaround stay.
 
