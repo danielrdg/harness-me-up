@@ -16,10 +16,11 @@ Order items inside a level by effect divided by effort. The level comes from the
 | `AGENTS.md` | Missing, or generic enough to fit any project | Under 100 lines for a small project, every command in it was run, every rule points to this code |
 | `CLAUDE.md` pointer | `AGENTS.md` exists or is being created, and Claude Code would not load it | `CLAUDE.md` imports it and holds nothing else that repeats it |
 | One check command | No single command says pass or fail | One command runs what exists (types, lint, tests, build) and exits non-zero on failure |
+| Open door | Someone outside can read or change other people's data, act as someone else, or spend the owner's money (`security.md`) | Each hole is closed and has a test that fails without the fix |
 | Exposed secret | A key, token or password in a tracked file, or an env file git does not ignore | The value is out of the tracked files, the ignore rule exists, and the person has the steps to rotate it |
 | Reach into production | A local script, config or default points at live data | The default is local, or the agent's permissions deny that command |
 
-Order inside this level: exposed secret, wrong instructions, reach into production, `AGENTS.md` with its pointer, check command. A status report that claims finished work that does not exist counts as a wrong instruction.
+Order inside this level: open door, exposed secret, wrong instructions, reach into production, `AGENTS.md` with its pointer, check command. A status report that claims finished work that does not exist counts as a wrong instruction.
 
 A key written in the code is an exposed secret until the person says it is fake. Do not downgrade it because of how it looks.
 
@@ -34,6 +35,7 @@ A check command can start small. With no tests and no linter, type-check plus bu
 | Agent workflow | You are running in Claude Code, or the repository has a `.claude` folder, and no model or delegation setup exists | The files in `orchestration.md` exist and `AGENTS.md` is not repeated in them |
 | Permissions | No shared settings, or settings that allow everything | Verified safe commands are allowed; secret files and destructive commands are denied |
 | Folder instructions | Two parts of the repository follow different rules, such as a web app and an API | The nested `AGENTS.md` holds only what differs from the root |
+| Security that half exists | A protection present in some routes and missing in others, a default secret, passwords stored badly, no limit on login attempts, a dependency with a known hole the code reaches | Fixed with a test, and `AGENTS.md` says how new routes stay protected |
 | Undeclared or missing dependency | An import that is not in the manifest, or a package that does not exist in the registry | Imports and manifest agree |
 
 The agent workflow is always offered when its evidence applies, and it is the one described in `orchestration.md`, so read that file before describing it. In a project with few files, offer it last in this level and say that it starts to pay off as the project grows. Leave it out only for a finished library of one or two files.
@@ -51,6 +53,7 @@ Pick the test tool the stack already points to. Add a dependency only as part of
 | Decision record | A choice that looks like a mistake and has a reason the person can state | One short file per decision, with the reason in their words |
 | README | Missing, or a framework's default | A person can install and run the project by following it |
 | CI | The check command exists and the remote is GitHub, GitLab or similar | CI runs the same check command |
+| Hardening | Security improvements with no path to harm found | Applied where small, listed where not |
 | Ignored files | Build output or local files in git | Out of git and in `.gitignore` |
 
 Splitting files and merging copies change code. Propose them only with a check command in place, and say "no test covers this" when that is true.

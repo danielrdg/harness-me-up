@@ -109,11 +109,12 @@ Merge these two keys:
 Tell the person about both, because they change how their sessions behave:
 
 - `model` makes Sonnet the default in this repository. `/model` changes it for a session.
-- The advisor is an experimental Claude Code feature. It needs a recent version and is not available through every provider. If it does not start, everything else works without it, and `/advisor opus` turns it on by hand.
+- The advisor is an experimental Claude Code feature. It needs a recent version and is not available through every provider. If it does not start, everything else works without it, and `/advisor opus` turns it on by hand. Each call sends the whole conversation to Opus, so it is for decisive moments only, and it costs more late in a long session.
 - For quality over cost, use `"model": "opus"`. The advisor must be at least as strong as the main model, so `opus` still works as its value.
 
 ## Check it
 
+- `.gitignore` does not hide the files. A line `.claude/` does: replace it with `.claude/settings.local.json` in the same commit. Then `git show --stat` must list all five files.
 - Ask the person to open a new session and type "which subagents do you have, and on which models?". It should name `Explore`, `builder` and `reviewer`.
 - The `<>` marks are gone, and the check command is the real one.
 - Nothing here repeats `AGENTS.md`.

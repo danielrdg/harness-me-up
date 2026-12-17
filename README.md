@@ -40,15 +40,16 @@ A list like this one, shortened, with the file and line behind every item:
 
 ```
 CRITICAL: changes your next session
- 1. AGENTS.md with the commands that really work here
- 2. One command that checks everything
- 3. A payment key saved in src/config.js
+ 1. Anyone can open /admin/users and see every account
+ 2. A payment key saved in src/config.js
+ 3. AGENTS.md with the commands that really work here
+ 4. One command that checks everything
 HIGH: stops the same mistake from coming back
- 4. A test for creating an order, the main thing this app does
- 5. Agent workflow and permissions
+ 5. A test for creating an order, the main thing this app does
+ 6. Agent workflow and permissions
 MEDIUM: cleanup and memory
- 6. Comments that repeat the code
- 7. A second formatPrice that nobody uses
+ 7. Comments that repeat the code
+ 8. A second formatPrice that nobody uses
 
 Which ones? Send numbers, a level, or "all".
 ```
@@ -57,7 +58,7 @@ Your picks go to a new branch, one commit each, so any of them can be undone alo
 
 ## The agent workflow
 
-For Claude Code, one of the items sets up a small team that spends expensive tokens only where they matter:
+For Claude Code, one of the items sets up a small team that uses the expensive model only for decisions and risky reviews:
 
 | Who | Model | Job |
 |---|---|---|
@@ -74,7 +75,8 @@ The advisor is an experimental Claude Code feature and is not available through 
 ## Good to know
 
 - It asks before installing dependencies and does not run commands that deploy, migrate or publish.
-- It does not open `.env` files. If it finds a key in your code, it shows where it is and tells you how to replace it. Replacing it is up to you.
+- It reviews security from the code: routes anyone can call, data one user can read from another, prices taken from the browser, open database rules, leaked keys. It does not attack anything that runs, and it does not replace a professional review.
+- It does not open `.env` files. If it finds a key in your code, it moves it to an environment variable without printing it. Rotating the key is up to you, because it stays in the git history.
 - Reading a whole repository uses tokens. On a large one it splits the reading among cheaper models and says what it did not read.
 - Comments that explain a rule, a unit or a workaround stay.
 
