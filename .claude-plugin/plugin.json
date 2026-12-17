@@ -1,0 +1,10 @@
+{
+  "name": "harness-me-up",
+  "description": "Reads your whole repository and makes it ready for coding agents: you pick from a list ordered by impact, or take the full upgrade.",
+  "version": "0.1.0",
+  "author": { "name": "danielrdg" },
+  "homepage": "https://github.com/danielrdg/harness-me-up",
+  "repository": "https://github.com/danielrdg/harness-me-up",
+  "license": "MIT",
+  "keywords": ["agents-md", "claude-md", "harness", "vibe-coding", "subagents"]
+}

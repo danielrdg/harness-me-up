@@ -1,0 +1,12 @@
+{
+  "name": "danielrdg",
+  "owner": { "name": "danielrdg" },
+  "description": "Skills by danielrdg for working with coding agents.",
+  "plugins": [
+    {
+      "name": "harness-me-up",
+      "source": "./",
+      "description": "Reads your whole repository and makes it ready for coding agents: you pick from a list ordered by impact, or take the full upgrade."
+    }
+  ]
+}
